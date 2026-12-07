@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="TGroup Solutions — Tecnologia para negócios e carreiras. Ecossistema T: Paymen.T, IMOB T, CONSTRU T, Home Club T e Branding T. Seu lucro acelerado está aqui." />
+    <link rel="icon" href="data:," />
+    <title>TGroup Solutions — Ecossistema T</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#060807;
+        --surface:#0d100e;
+        --surface-2:#121613;
+        --line:rgba(255,255,255,.10);
+        --text:#f4f7f4;
+        --muted:#a9b3ab;
+        --green:#00843D;
+        --green-deep:#006b31;
+        --radius:22px;
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--text);
+        font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing:antialiased;
+        overflow-x:hidden;
+      }
+      body::before{
+        content:"";
+        position:fixed; inset:0;
+        background:
+          radial-gradient(560px 340px at 50% -80px, rgba(0,132,61,.28), rgba(0,132,61,0) 70%),
+          radial-gradient(900px 500px at 110% 110%, rgba(0,132,61,.10), rgba(0,132,61,0) 60%);
+        pointer-events:none;
+        z-index:0;
+      }
+      .wrap{
+        position:relative; z-index:1;
+        max-width:520px;
+        margin:0 auto;
+        padding:28px 18px 40px;
+      }
+      /* ---------- Views ---------- */
+      .view{ display:none; }
+      .view.active{ display:block; animation:viewIn .45s cubic-bezier(.22,.8,.32,1) both; }
+      @keyframes viewIn{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:none;} }
+
+      /* ---------- Home header ---------- */
+      .profile{ text-align:center; padding:10px 6px 4px; }
+      .avatar{
+        width:104px; height:104px; border-radius:50%;
+        object-fit:cover; display:block; margin:0 auto;
+        box-shadow:0 18px 40px rgba(0,0,0,.55);
+        background:#000;
+      }
+      .profile h1{
+        margin:18px 0 0;
+        font-size:30px; line-height:1.08; font-weight:900; letter-spacing:-.01em;
+      }
+      .profile h1 .t{ color:var(--green); }
+      .handle{
+        display:inline-block; margin-top:8px;
+        color:var(--muted); font-size:14px; font-weight:600; text-decoration:none;
+        padding:6px 10px;
+      }
+      .handle:hover{ color:var(--green); }
+      .bio{
+        margin:10px auto 0; max-width:340px;
+        font-size:16.5px; line-height:1.45; color:#dfe6df; font-weight:800;
+      }
+      .prompt{
+        margin:30px 2px 14px;
+        display:flex; align-items:center; gap:12px;
+        font-size:19px; font-weight:800; letter-spacing:-.01em;
+      }
+      .prompt .arrow-down{
+        margin-left:auto; color:var(--green);
+        animation:bob 1.8s ease-in-out infinite;
+        display:inline-flex;
+      }
+      @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(4px);} }
+
+      /* ---------- Solution cards ---------- */
+      .cards{ display:grid; gap:14px; }
+      .card{
+        position:relative; display:block;
+        border-radius:var(--radius);
+        overflow:hidden; text-decoration:none; color:#fff;
+        border:1px solid var(--line);
+        aspect-ratio:16/8.6;
+        isolation:isolate;
+        background:#0a0c0a;
+        transition:transform .25s ease, border-color .25s ease;
+      }
+      .card:active{ transform:scale(.985); }
+      .card img{
+        position:absolute; inset:0; width:100%; height:100%;
+        object-fit:cover; z-index:-2;
+        animation:kenburns 16s ease-in-out infinite alternate;
+      }
+      .card:nth-child(2n) img{ animation-delay:-6s; }
+      .card:nth-child(3n) img{ animation-delay:-11s; }
+      @keyframes kenburns{ from{ transform:scale(1) translateX(0);} to{ transform:scale(1.10) translateX(-1.5%);} }
+      .card::after{
+        content:""; position:absolute; inset:0; z-index:-1;
+        background:linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.28) 72%, rgba(0,0,0,.55) 100%);
+      }
+      .card-body{
+        position:absolute; left:0; right:0; bottom:0;
+        padding:16px 18px;
+        display:flex; align-items:flex-end; gap:12px;
+      }
+      .card-text{ flex:1; min-width:0; }
+      .card-name{
+        font-size:21px; font-weight:900; letter-spacing:-.01em; line-height:1.1;
+        text-shadow:0 2px 14px rgba(0,0,0,.6);
+      }
+      .card-name .t{ color:var(--green); }
+      .card-tag{
+        margin-top:4px; font-size:13.5px; font-weight:500; color:rgba(255,255,255,.86);
+        text-shadow:0 1px 10px rgba(0,0,0,.7);
+      }
+      .card-go{
+        flex:none; width:42px; height:42px; border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        background:var(--green); color:#fff;
+        box-shadow:0 8px 20px rgba(0,0,0,.45);
+        transition:background .2s ease, transform .2s ease;
+      }
+      .card:hover .card-go, .card:focus-visible .card-go{ background:var(--green); color:#04140a; transform:translateX(2px); }
+      .card:focus-visible{ outline:2px solid var(--green); outline-offset:3px; }
+
+      /* ---------- Secondary links ---------- */
+      .secondary{ margin-top:22px; display:grid; gap:10px; }
+      .link-row{
+        display:flex; align-items:center; gap:12px;
+        min-height:52px; padding:12px 16px;
+        border:1px solid var(--line); border-radius:16px;
+        background:var(--surface);
+        color:var(--text); text-decoration:none;
+        font-size:15px; font-weight:700;
+        transition:border-color .2s ease, background .2s ease;
+      }
+      .link-row:hover{ border-color:rgba(0,132,61,.5); background:var(--surface-2); }
+      .link-row .sub{ display:block; font-size:12.5px; font-weight:500; color:var(--muted); margin-top:1px; }
+      .link-row svg{ flex:none; color:var(--green); }
+      .link-row .chev{ margin-left:auto; color:var(--muted); }
+      footer{
+        margin-top:30px; text-align:center;
+        color:var(--muted); font-size:12.5px; line-height:1.7;
+      }
+      footer .brand{ color:#dfe6df; font-weight:800; letter-spacing:.12em; text-transform:uppercase; font-size:11.5px; }
+
+      /* ---------- Landing pages ---------- */
+      .back{
+        display:inline-flex; align-items:center; gap:8px;
+        min-height:44px; padding:10px 16px 10px 12px;
+        border:1px solid var(--line); border-radius:999px;
+        background:var(--surface); color:var(--text);
+        font-size:14px; font-weight:700; text-decoration:none;
+        transition:border-color .2s ease;
+      }
+      .back:hover{ border-color:rgba(0,132,61,.5); }
+      .back svg{ color:var(--green); }
+      .hero{
+        margin-top:16px; border-radius:var(--radius); overflow:hidden;
+        border:1px solid var(--line); position:relative;
+        aspect-ratio:16/9; background:#0a0c0a;
+      }
+      .hero img{
+        width:100%; height:100%; object-fit:cover; display:block;
+        animation:kenburns 18s ease-in-out infinite alternate;
+      }
+      .hero::after{
+        content:""; position:absolute; inset:0;
+        background:linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.22) 100%);
+      }
+      .landing h2{
+        margin:22px 0 0; font-size:30px; font-weight:900; line-height:1.1; letter-spacing:-.01em;
+      }
+      .landing h2 .t{ color:var(--green); }
+      .landing .kicker{
+        margin-top:14px; font-size:12px; font-weight:800;
+        letter-spacing:.16em; text-transform:uppercase; color:var(--green);
+      }
+      .resolve{ margin:8px 0 0; font-size:16.5px; line-height:1.6; color:#dfe6df; }
+      .benefits{ list-style:none; margin:20px 0 0; padding:0; display:grid; gap:10px; }
+      .benefits li{
+        display:flex; gap:12px; align-items:flex-start;
+        background:var(--surface); border:1px solid var(--line);
+        border-radius:16px; padding:14px 16px;
+        font-size:15.5px; font-weight:600; line-height:1.45;
+      }
+      .benefits .check{
+        flex:none; width:26px; height:26px; border-radius:50%;
+        background:rgba(0,132,61,.18); border:1px solid rgba(0,132,61,.5);
+        display:flex; align-items:center; justify-content:center; color:var(--green);
+        margin-top:1px;
+      }
+      .form-box{
+        margin-top:24px; background:var(--surface);
+        border:1px solid var(--line); border-radius:var(--radius);
+        padding:22px 18px;
+      }
+      .form-box h3{ margin:0; font-size:19px; font-weight:800; letter-spacing:-.01em; }
+      .form-box p{ margin:6px 0 0; font-size:14px; color:var(--muted); line-height:1.5; }
+      form.lead{ margin-top:16px; display:grid; gap:12px; }
+      .field label{
+        display:block; font-size:13px; font-weight:700; margin-bottom:6px; color:#dfe6df;
+      }
+      .field input{
+        width:100%; min-height:50px;
+        padding:13px 14px;
+        border-radius:12px; border:1px solid var(--line);
+        background:#080a09; color:var(--text);
+        font:inherit; font-size:16px;
+        transition:border-color .2s ease, box-shadow .2s ease;
+      }
+      .field input::placeholder{ color:#5f6a61; }
+      .field input:focus{
+        outline:none; border-color:var(--green);
+        box-shadow:0 0 0 3px rgba(0,132,61,.25);
+      }
+      .btn{
+        display:flex; align-items:center; justify-content:center; gap:10px;
+        width:100%; min-height:54px; padding:14px 18px;
+        border-radius:14px; border:0; cursor:pointer;
+        font:inherit; font-size:16.5px; font-weight:800; letter-spacing:-.01em;
+        text-decoration:none; text-align:center;
+        transition:background .2s ease, transform .15s ease;
+      }
+      .btn:active{ transform:scale(.985); }
+      .btn-primary{ background:var(--green); color:#fff; box-shadow:0 12px 28px rgba(0,132,61,.35); }
+      .btn-primary:hover{ background:#006b31; }
+      .btn-wa{
+        margin-top:12px; background:transparent; color:var(--text);
+        border:1px solid rgba(0,132,61,.55);
+      }
+      .btn-wa:hover{ background:rgba(0,132,61,.12); }
+      .btn-wa svg{ color:var(--green); }
+      .sent-note{
+        display:none; margin-top:14px; padding:13px 15px;
+        border-radius:12px; font-size:14.5px; line-height:1.5; font-weight:600;
+        background:rgba(0,132,61,.14); border:1px solid rgba(0,132,61,.45); color:#c9f5d8;
+      }
+      .sent-note.show{ display:block; }
+      .site-link{
+        display:block; margin-top:18px; text-align:center;
+        color:var(--muted); font-size:14px; font-weight:600; text-decoration:none;
+        padding:10px;
+      }
+      .site-link span{ color:var(--green); }
+      .site-link:hover span{ text-decoration:underline; }
+
+      /* ---------- Faixa branca da home (preto mesclado com branco) ---------- */
+      .light-band{
+        margin-top:24px; background:#ffffff; color:#101410;
+        border-radius:24px; padding:18px 16px 20px;
+      }
+      .light-band .secondary{ margin-top:0; }
+      .light-band .link-row{
+        background:#f6f8f6; border-color:#e2e8e2; color:#101410;
+      }
+      .light-band .link-row:hover{ border-color:rgba(0,132,61,.5); background:#eef3ee; }
+      .light-band .link-row .sub{ color:#55605a; }
+      .light-band .link-row svg{ color:var(--green-deep); }
+      .light-band .link-row .chev{ color:#8a948c; }
+      .light-band footer{ margin-top:24px; color:#55605a; }
+      .light-band footer .brand{ color:#101410; }
+
+      /* ---------- Landings em painel branco ---------- */
+      .landing{
+        background:#ffffff; color:#101410;
+        border-radius:26px; padding:16px 16px 24px;
+      }
+      .landing .back{ background:#ffffff; border-color:#d9dfd9; color:#101410; }
+      .landing .back:hover{ border-color:var(--green); }
+      .landing .back svg{ color:var(--green-deep); }
+      .landing .hero{ border-color:#e2e8e2; }
+      .landing .kicker{ color:var(--green-deep); }
+      .landing .resolve{ color:#2b332d; }
+      .landing .benefits li{ background:#f6f8f6; border-color:#e2e8e2; color:#101410; }
+      .landing .benefits .check{
+        background:rgba(0,132,61,.12); border-color:rgba(0,132,61,.45); color:var(--green-deep);
+      }
+      .landing .form-box{ background:#f6f8f6; border-color:#e2e8e2; }
+      .landing .form-box p{ color:#55605a; }
+      .landing .field label{ color:#101410; }
+      .landing .field input{ background:#ffffff; border-color:#d9dfd9; color:#101410; }
+      .landing .field input::placeholder{ color:#8a948c; }
+      .landing .field input:focus{
+        border-color:var(--green); box-shadow:0 0 0 3px rgba(0,132,61,.18);
+      }
+      .landing .btn-wa{ color:#101410; border-color:rgba(0,132,61,.55); }
+      .landing .btn-wa:hover{ background:rgba(0,132,61,.08); }
+      .landing .btn-wa svg{ color:var(--green-deep); }
+      .landing .sent-note{
+        background:rgba(0,132,61,.10); border-color:rgba(0,132,61,.4); color:#0b3d20;
+      }
+      .landing .site-link{ color:#55605a; }
+      .landing .site-link:hover{ color:var(--green-deep); text-decoration:underline; }
+      .sub-block{
+        margin-top:20px; background:#f6f8f6; border:1px solid #e2e8e2;
+        border-radius:16px; padding:16px 18px;
+      }
+      .sub-block h3{ margin:0; font-size:17px; font-weight:800; letter-spacing:-.01em; color:#101410; }
+      .sub-block p{ margin:6px 0 0; font-size:15px; line-height:1.55; color:#2b332d; }
+
+      @media (min-width:560px){
+        .wrap{ padding-top:40px; }
+        .profile h1{ font-size:34px; }
+        .card{ aspect-ratio:16/7.6; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        .card img, .hero img, .prompt .arrow-down{ animation:none; }
+        .view.active{ animation:none; }
+        html{ scroll-behavior:auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= HOME / LINK DA BIO ================= -->
+      <main class="view" data-view="inicio" id="view-inicio">
+        <div class="profile">
+          <img class="avatar" src="assets/img01.jpg" alt="Logo da TGroup Solutions" width="104" height="104" />
+          <h1>TGroup Solutions</h1>
+          <a class="handle" href="https://www.instagram.com/tgroupsolutions" target="_blank" rel="noopener">@tgroupsolutions</a>
+          <p class="bio">Tecnologia para negócios e carreiras.</p>
+        </div>
+
+        <div class="prompt">
+          Seu lucro acelerado está aqui:
+          <span class="arrow-down" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </span>
+        </div>
+
+        <nav class="cards" aria-label="Soluções do Ecossistema T">
+          <a class="card" href="#payment">
+            <img src="assets/img02.webp" alt="Cartão preto sendo aproximado de uma maquininha de pagamento com tela verde" loading="eager" />
+            <span class="card-body">
+              <span class="card-text">
+                <span class="card-name">Paymen.T</span>
+                <span class="card-tag" style="display:block">Pagamentos que aceleram o seu caixa</span>
+              </span>
+              <span class="card-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </span>
+          </a>
+
+          <a class="card" href="#imob">
+            <img src="assets/img03.webp" alt="Prédio moderno ao entardecer com detalhe de luz verde na entrada" loading="lazy" />
+            <span class="card-body">
+              <span class="card-text">
+                <span class="card-name">IMOB T</span>
+                <span class="card-tag" style="display:block">Regularização e inteligência imobiliária</span>
+              </span>
+              <span class="card-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </span>
+          </a>
+
+          <a class="card" href="#constru">
+            <img src="assets/img04.webp" alt="Prédio em construção ao entardecer, com guindaste e tapume iluminado em verde" loading="lazy" />
+            <span class="card-body">
+              <span class="card-text">
+                <span class="card-name">CONSTRU T</span>
+                <span class="card-tag" style="display:block">Construção e obras com gestão completa</span>
+              </span>
+              <span class="card-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </span>
+          </a>
+
+          <a class="card" href="#homeclub">
+            <img src="assets/img05.webp" alt="Sala de estar sofisticada e escura, com almofadas verdes e vista da cidade à noite" loading="lazy" />
+            <span class="card-body">
+              <span class="card-text">
+                <span class="card-name">Home Club T</span>
+                <span class="card-tag" style="display:block">O lar como benefício corporativo</span>
+              </span>
+              <span class="card-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </span>
+          </a>
+
+          <a class="card" href="#branding">
+            <img src="assets/img06.webp" alt="Folhas de identidade visual com marcas geométricas sobre mesa escura, com cartão verde" loading="lazy" />
+            <span class="card-body">
+              <span class="card-text">
+                <span class="card-name">Branding T</span>
+                <span class="card-tag" style="display:block">Marca com autoridade que vende</span>
+              </span>
+              <span class="card-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </span>
+          </a>
+        </nav>
+
+        <div class="light-band">
+        <div class="secondary">
+          <a class="link-row wa-direct" data-solution="o Ecossistema T" href="https://wa.me/5511947879779" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Chamar no WhatsApp<span class="sub">Atendimento direto da TGroup Solutions</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+          <a class="link-row" href="https://tgroupsolutions.com" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <span>Site oficial<span class="sub">tgroupsolutions.com</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+        </div>
+
+        <footer>
+          <span class="brand">Ecossistema T</span><br />
+          Paymen.T · IMOB T · CONSTRU T · Home Club T · Branding T
+        </footer>
+        </div>
+      </main>
+
+      <!-- ================= LANDING: IMOB T ================= -->
+      <section class="view landing" data-view="imob" aria-label="IMOB T">
+        <a class="back" href="#inicio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Voltar aos links</a>
+        <div class="hero"><img src="assets/img07.webp" alt="Prédio moderno ao entardecer com detalhe de luz verde na entrada" /></div>
+        <p class="kicker">Ecossistema T · Imobiliário</p>
+        <h2>IMOB T</h2>
+        <p class="resolve">Imóvel travado não vende, não financia e não rende. A IMOB T regulariza, organiza a documentação e destrava o seu patrimônio para ele voltar a gerar resultado — com segurança jurídica do início ao fim. Um alvará de funcionamento vencido ou a falta de um AVCB atualizado não gera apenas dor de cabeça burocrática: gera multas diárias e embargo imediato das instalações. Cuidamos da análise de viabilidade técnica, do zoneamento e de todas as emissões, certidões e regularizações — e eliminamos a negligência interna que faz a operação sangrar em silêncio.</p>
+        <ul class="benefits">
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Regularização completa de imóveis e empreendimentos</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Documentação organizada e segura para vender ou financiar</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Patrimônio destravado, voltando a gerar lucro</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Aprovação e regularização: documentação técnica completa, do projeto inicial ao Habite-se</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Auditoria de processos: nada de taxas pagas em duplicidade aos órgãos públicos</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Conformidade e segurança: emissão e renovação de AVCB e CLCB</li>
+        </ul>
+        <div class="form-box">
+          <h3>Quero acelerar com a IMOB T</h3>
+          <p>Preencha e fale direto com a TGroup no WhatsApp. Sua mensagem já chega pronta, com a solução escolhida.</p>
+          <form class="lead" data-solution="IMOB T">
+            <div class="field"><label for="f-imob-nome">Nome</label><input id="f-imob-nome" name="nome" type="text" placeholder="Seu nome completo" autocomplete="name" required /></div>
+            <div class="field"><label for="f-imob-whats">WhatsApp</label><input id="f-imob-whats" name="whatsapp" type="tel" inputmode="tel" placeholder="(11) 99999-9999" autocomplete="tel" required /></div>
+            <div class="field"><label for="f-imob-email">E-mail</label><input id="f-imob-email" name="email" type="email" placeholder="voce@empresa.com.br" autocomplete="email" required /></div>
+            <div class="field"><label for="f-imob-empresa">Empresa</label><input id="f-imob-empresa" name="empresa" type="text" placeholder="Nome da sua empresa" autocomplete="organization" required /></div>
+            <button class="btn btn-primary" type="submit">Quero acelerar meu lucro</button>
+          </form>
+          <p class="sent-note" role="status"></p>
+          <a class="btn btn-wa wa-direct" data-solution="IMOB T" href="https://wa.me/5511947879779" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Chamar no WhatsApp</a>
+        </div>
+        <a class="site-link" href="https://tgroupsolutions.com" target="_blank" rel="noopener">Conheça também o site oficial: tgroupsolutions.com</a>
+      </section>
+
+      <!-- ================= LANDING: CONSTRU T ================= -->
+      <section class="view landing" data-view="constru" aria-label="CONSTRU T">
+        <a class="back" href="#inicio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Voltar aos links</a>
+        <div class="hero"><img src="assets/img08.webp" alt="Prédio em construção ao entardecer, com guindaste e tapume iluminado em verde" /></div>
+        <p class="kicker">Ecossistema T · Construção</p>
+        <h2>CONSTRU T</h2>
+        <p class="resolve">Obra sem gestão vira atraso, retrabalho e custo que estoura o orçamento. A CONSTRU T conduz a sua construção com planejamento, acompanhamento técnico e controle de cada etapa — do projeto à entrega das chaves, com prazo e custo sob controle.</p>
+        <ul class="benefits">
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Gestão completa da obra, do projeto à entrega</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Planejamento com prazo e orçamento sob controle</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Acompanhamento técnico em todas as etapas da construção</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Menos retrabalho e desperdício, mais previsibilidade na entrega</li>
+        </ul>
+        <div class="form-box">
+          <h3>Quero acelerar com a CONSTRU T</h3>
+          <p>Preencha e fale direto com a TGroup no WhatsApp. Sua mensagem já chega pronta, com a solução escolhida.</p>
+          <form class="lead" data-solution="CONSTRU T">
+            <div class="field"><label for="f-constru-nome">Nome</label><input id="f-constru-nome" name="nome" type="text" placeholder="Seu nome completo" autocomplete="name" required /></div>
+            <div class="field"><label for="f-constru-whats">WhatsApp</label><input id="f-constru-whats" name="whatsapp" type="tel" inputmode="tel" placeholder="(11) 99999-9999" autocomplete="tel" required /></div>
+            <div class="field"><label for="f-constru-email">E-mail</label><input id="f-constru-email" name="email" type="email" placeholder="voce@empresa.com.br" autocomplete="email" required /></div>
+            <div class="field"><label for="f-constru-empresa">Empresa</label><input id="f-constru-empresa" name="empresa" type="text" placeholder="Nome da sua empresa" autocomplete="organization" required /></div>
+            <button class="btn btn-primary" type="submit">Quero acelerar meu lucro</button>
+          </form>
+          <p class="sent-note" role="status"></p>
+          <a class="btn btn-wa wa-direct" data-solution="CONSTRU T" href="https://wa.me/5511947879779" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Chamar no WhatsApp</a>
+        </div>
+        <a class="site-link" href="https://tgroupsolutions.com" target="_blank" rel="noopener">Conheça também o site oficial: tgroupsolutions.com</a>
+      </section>
+
+      <!-- ================= LANDING: Home Club T Corporativo ================= -->
+      <section class="view landing" data-view="homeclub" aria-label="Home Club T Corporativo">
+        <a class="back" href="#inicio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Voltar aos links</a>
+        <div class="hero"><img src="assets/img09.webp" alt="Sala de estar sofisticada e escura, com almofadas verdes e vista da cidade à noite" /></div>
+        <p class="kicker">Ecossistema T · Benefício corporativo</p>
+        <h2>Home Club T Corporativo</h2>
+        <p class="resolve">Colaborador preocupado com a casa rende menos. O Home Club T corporativo leva as soluções do lar para dentro da sua empresa, como um benefício que cuida de quem faz o seu negócio acontecer. A Home Club T redefine o conceito de benefícios corporativos através de um clube de assinaturas de conveniência residencial — e ancora o bem-estar do seu colaborador onde a vida dele realmente acontece: dentro de casa. Um modelo 100% inédito, com registro legal ativo: segurança absoluta para o seu RH.</p>
+        <ul class="benefits">
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Um benefício diferenciado para o seu time</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Soluções para o lar em um só ecossistema</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Mais engajamento, retenção e qualidade de vida</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Compliance com a NR1 e benefícios tributários para a empresa</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Wellness integrado: manutenção e comodidade direto na residência</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Zero atrito: gestão automatizada e implantação sem burocracia</li>
+        </ul>
+        <div class="sub-block">
+          <h3>Dentro do Home Club T: SaaS de Insumos</h3>
+          <p>O controle de prazos na sua mão, através da compra programada: melhores custos, prazos de entrega garantidos e acesso direto aos melhores fabricantes, sem atravessadores — com logística integrada do embarque à entrega na data programada.</p>
+        </div>
+        <div class="form-box">
+          <h3>Quero o Home Club T na minha empresa</h3>
+          <p>Preencha e fale direto com a TGroup no WhatsApp. Sua mensagem já chega pronta, com a solução escolhida.</p>
+          <form class="lead" data-solution="Home Club T Corporativo">
+            <div class="field"><label for="f-homeclub-nome">Nome</label><input id="f-homeclub-nome" name="nome" type="text" placeholder="Seu nome completo" autocomplete="name" required /></div>
+            <div class="field"><label for="f-homeclub-whats">WhatsApp</label><input id="f-homeclub-whats" name="whatsapp" type="tel" inputmode="tel" placeholder="(11) 99999-9999" autocomplete="tel" required /></div>
+            <div class="field"><label for="f-homeclub-email">E-mail</label><input id="f-homeclub-email" name="email" type="email" placeholder="voce@empresa.com.br" autocomplete="email" required /></div>
+            <div class="field"><label for="f-homeclub-empresa">Empresa</label><input id="f-homeclub-empresa" name="empresa" type="text" placeholder="Nome da sua empresa" autocomplete="organization" required /></div>
+            <button class="btn btn-primary" type="submit">Falar com a TGroup</button>
+          </form>
+          <p class="sent-note" role="status"></p>
+          <a class="btn btn-wa wa-direct" data-solution="Home Club T Corporativo" href="https://wa.me/5511947879779" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Chamar no WhatsApp</a>
+        </div>
+        <a class="site-link" href="https://tgroupsolutions.com" target="_blank" rel="noopener">Conheça também o site oficial: tgroupsolutions.com</a>
+      </section>
+
+      <!-- ================= LANDING: Branding T ================= -->
+      <section class="view landing" data-view="branding" aria-label="Branding T">
+        <a class="back" href="#inicio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Voltar aos links</a>
+        <div class="hero"><img src="assets/img10.webp" alt="Folhas de identidade visual com marcas geométricas sobre mesa escura, com cartão verde" /></div>
+        <p class="kicker">Ecossistema T · Marca e autoridade</p>
+        <h2>Branding T</h2>
+        <p class="resolve">Empresa boa com marca fraca perde negócio todos os dias. Você foca no palco — nós focamos no império: a Branding T estrutura autoridades e negócios, intermedia palestrantes e criadores de conteúdo com as marcas e constrói o posicionamento para a sua empresa ser lembrada, respeitada — e escolhida. Tudo com um time de mais de 15 anos em consultoria jurídico-financeira.</p>
+        <ul class="benefits">
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Identidade visual profissional e consistente</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Posicionamento que diferencia da concorrência</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Autoridade que encurta o caminho até a venda</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Eventos e lançamentos com experiência premium e networking estratégico</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Engenharia fiscal: abertura com inteligência tributária e blindagem patrimonial</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Preparo de profissionais e empresas para receber aportes de investimento</li>
+        </ul>
+        <div class="form-box">
+          <h3>Quero acelerar com a Branding T</h3>
+          <p>Preencha e fale direto com a TGroup no WhatsApp. Sua mensagem já chega pronta, com a solução escolhida.</p>
+          <form class="lead" data-solution="Branding T">
+            <div class="field"><label for="f-branding-nome">Nome</label><input id="f-branding-nome" name="nome" type="text" placeholder="Seu nome completo" autocomplete="name" required /></div>
+            <div class="field"><label for="f-branding-whats">WhatsApp</label><input id="f-branding-whats" name="whatsapp" type="tel" inputmode="tel" placeholder="(11) 99999-9999" autocomplete="tel" required /></div>
+            <div class="field"><label for="f-branding-email">E-mail</label><input id="f-branding-email" name="email" type="email" placeholder="voce@empresa.com.br" autocomplete="email" required /></div>
+            <div class="field"><label for="f-branding-empresa">Empresa</label><input id="f-branding-empresa" name="empresa" type="text" placeholder="Nome da sua empresa" autocomplete="organization" required /></div>
+            <button class="btn btn-primary" type="submit">Quero acelerar meu lucro</button>
+          </form>
+          <p class="sent-note" role="status"></p>
+          <a class="btn btn-wa wa-direct" data-solution="Branding T" href="https://wa.me/5511947879779" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Chamar no WhatsApp</a>
+        </div>
+        <a class="site-link" href="https://tgroupsolutions.com" target="_blank" rel="noopener">Conheça também o site oficial: tgroupsolutions.com</a>
+      </section>
+
+      <!-- ================= LANDING: Paymen.T ================= -->
+      <section class="view landing" data-view="payment" aria-label="Paymen.T">
+        <a class="back" href="#inicio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Voltar aos links</a>
+        <div class="hero"><img src="assets/img11.webp" alt="Cartão preto sendo aproximado de uma maquininha de pagamento com tela verde" /></div>
+        <p class="kicker">Ecossistema T · Pagamentos</p>
+        <h2>Paymen.T</h2>
+        <p class="resolve">Sua empresa vende, mas o dinheiro demora a cair — ou se perde em taxas e processos manuais. A Paymen.T estrutura os seus recebimentos para o caixa girar mais rápido e sobrar mais no fim do mês. E cada 1% de transações legítimas recusadas por um antifraude mal calibrado significa milhares de reais perdidos: o nosso antifraude é cirúrgico, com zero atrito para o comprador legítimo.</p>
+        <ul class="benefits">
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Recebimento rápido e previsível, sem surpresa no caixa</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Cartão, Pix e link de pagamento em um só lugar</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Menos taxa perdida, mais margem no seu bolso</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Dashboard centralizado e saque direto e automatizado na sua conta</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Roteamento por IA: cada transação vai para a adquirente com maior chance de aprovação</li>
+          <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Liquidez D+1 ou D+0: capital imediato para reinvestir e escalar</li>
+        </ul>
+        <div class="form-box">
+          <h3>Quero acelerar com a Paymen.T</h3>
+          <p>Preencha e fale direto com a TGroup no WhatsApp. Sua mensagem já chega pronta, com a solução escolhida.</p>
+          <form class="lead" data-solution="Paymen.T">
+            <div class="field"><label for="f-payment-nome">Nome</label><input id="f-payment-nome" name="nome" type="text" placeholder="Seu nome completo" autocomplete="name" required /></div>
+            <div class="field"><label for="f-payment-whats">WhatsApp</label><input id="f-payment-whats" name="whatsapp" type="tel" inputmode="tel" placeholder="(11) 99999-9999" autocomplete="tel" required /></div>
+            <div class="field"><label for="f-payment-email">E-mail</label><input id="f-payment-email" name="email" type="email" placeholder="voce@empresa.com.br" autocomplete="email" required /></div>
+            <div class="field"><label for="f-payment-empresa">Empresa</label><input id="f-payment-empresa" name="empresa" type="text" placeholder="Nome da sua empresa" autocomplete="organization" required /></div>
+            <button class="btn btn-primary" type="submit">Quero acelerar meu lucro</button>
+          </form>
+          <p class="sent-note" role="status"></p>
+          <a class="btn btn-wa wa-direct" data-solution="Paymen.T" href="https://wa.me/5511947879779" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Chamar no WhatsApp</a>
+        </div>
+        <a class="site-link" href="https://tgroupsolutions.com" target="_blank" rel="noopener">Conheça também o site oficial: tgroupsolutions.com</a>
+      </section>
+
+
+
+
+
+
+
+    </div>
+
+    <script>
+      (function () {
+        var WA_NUMBER = "5511947879779";
+
+        /* ---------- Router: home <-> landing pages internas ---------- */
+        var views = document.querySelectorAll(".view");
+        function route() {
+          var hash = (location.hash || "").replace(/^#\/?/, "");
+          var found = null;
+          views.forEach(function (v) {
+            if (v.getAttribute("data-view") === hash) found = v;
+          });
+          if (!found) found = document.getElementById("view-inicio");
+          views.forEach(function (v) { v.classList.toggle("active", v === found); });
+          window.scrollTo(0, 0);
+        }
+        window.addEventListener("hashchange", route);
+        route();
+
+        /* ---------- Botões diretos de WhatsApp ---------- */
+        document.querySelectorAll(".wa-direct").forEach(function (a) {
+          var sol = a.getAttribute("data-solution") || "o Ecossistema T";
+          var msg = "Olá, TGroup Solutions! Vim pelo link da bio e quero saber mais sobre " + sol + ".";
+          a.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+        });
+
+        /* ---------- Máscara simples de WhatsApp ---------- */
+        document.querySelectorAll('input[name="whatsapp"]').forEach(function (input) {
+          input.addEventListener("input", function () {
+            var d = input.value.replace(/\D/g, "").slice(0, 11);
+            var out = d;
+            if (d.length > 6) out = "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4);
+            else if (d.length > 2) out = "(" + d.slice(0, 2) + ") " + d.slice(2);
+            else if (d.length > 0) out = "(" + d;
+            input.value = out;
+          });
+        });
+
+        /* ---------- Formulários de captação -> WhatsApp ---------- */
+        document.querySelectorAll("form.lead").forEach(function (form) {
+          form.addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            var sol = form.getAttribute("data-solution");
+            var nome = form.querySelector('[name="nome"]').value.trim();
+            var whats = form.querySelector('[name="whatsapp"]').value.trim();
+            var email = form.querySelector('[name="email"]').value.trim();
+            var empresa = form.querySelector('[name="empresa"]').value.trim();
+            var lines = [
+              "Olá, TGroup Solutions! Quero acelerar meu lucro.",
+              "",
+              "Solução: " + sol,
+              "Nome: " + nome,
+              "WhatsApp: " + whats,
+              "E-mail: " + email,
+              "Empresa: " + empresa
+            ];
+            var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+            window.open(url, "_blank", "noopener");
+            var note = form.closest(".form-box").querySelector(".sent-note");
+            if (note) {
+              note.textContent = "Pronto, " + nome.split(" ")[0] + "! Abrimos o seu WhatsApp com a mensagem preenchida — é só tocar em enviar por lá para falar com a TGroup.";
+              note.classList.add("show");
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
